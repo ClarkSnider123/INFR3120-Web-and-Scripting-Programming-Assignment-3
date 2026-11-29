@@ -1,29 +1,29 @@
-let express = require('express');
-let router = express.Router();
+var express = require('express');
+var router = express.Router();
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Home' });
+  res.render('index', { title: 'INFR3120' });
 });
-/* GET home page. */
+
 router.get('/home', function(req, res, next) {
   res.render('index', { title: 'Home' });
 });
-/* GET About page. */
-router.get('/aboutus', function(req, res, next) {
-  res.render('index', { title: 'About us' });
+
+router.get('/Contact', function(req, res, next) {
+  res.render('index', { title: 'Contact Me' });
 });
-/* GET Products page. */
-router.get('/products', function(req, res, next) {
+
+router.get('/about', function(req, res, next) {
+  res.render('index', { title: 'About Me' });
+});
+
+router.get('/Products', function(req, res, next) {
   res.render('index', { title: 'Products' });
 });
-/* GET Services page. */
-router.get('/services', function(req, res, next) {
+
+router.get('/Services', function(req, res, next) {
   res.render('index', { title: 'Services' });
-});
-/* GET Contact us page. */
-router.get('/contactus', function(req, res, next) {
-  res.render('index', { title: 'Contact us' });
 });
 
 module.exports = router;
