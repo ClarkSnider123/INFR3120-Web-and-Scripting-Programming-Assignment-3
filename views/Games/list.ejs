@@ -1,0 +1,40 @@
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+    <!--Main content-->
+<main class="container">
+    <div class="row">
+        <div class="offset-md-1 col-md-10">
+            <h1><%= title %></h1>
+            <h1>Game Backlog tracker</h1>
+            <br>
+            <a href="/games/add" class="btn btn-primary" role="button"><i class="fas fa-plus"></i> Add New Game</a>
+            <table class="table table-bordered table-striped table-hover">
+                <!--Header Row-->
+                <tr>
+                    <th class="text-center col-2">Name</th>
+                    <th class="text-center col-2">Developer</th>
+                    <th class="text-center col-1">Release Date</th>
+                    <th class="col-4">Description</th>
+                    <th class="text-center col-1">Time to Complete</th>
+                    <th class="text-center col-1">Price</th>
+                </tr>
+                <!--Columns-->
+                <% for(let count=0;count<GameList.length;count++) { %>
+                    <tr>
+                        <td class="text-center col-2"><%= GameList[count].name %></td>
+                        <td class="text-center col-2"><%= GameList[count].author %></td>
+                        <td class="text-center col-1"><%= GameList[count].published %></td>
+                        <td class="col-4"><%= GameList[count].description %></td>
+                        <td class="text-center col-1"><%= GameList[count].timeToComplete %></td>
+                        <td class="text-center col-1"><%= GameList[count].price %></td>
+                        <td class="text-center col-1">
+                            <a href="/games/edit/<%= GameList[count]._id %>" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i> Edit</a>
+                            <a href="/games/delete/<%= GameList[count]._id %>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this game?')"><i class="fas fa-trash"></i> Delete</a>
+                        </td>
+                    </tr>
+                <%} %>
+            </table>
+        </div>
+    </div>
+</main>
+<%- include ../partials/footer.ejs %>

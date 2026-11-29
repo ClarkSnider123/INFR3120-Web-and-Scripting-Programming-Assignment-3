@@ -6,8 +6,7 @@ let logger = require('morgan');
 
 let indexRouter = require('../routes/index');
 let usersRouter = require('../routes/users');
-let booksRouter = require('../routes/book');
-const { title } = require('process');
+let gamesRouter = require('../routes/game');
 
 let app = express();
 
@@ -33,7 +32,7 @@ app.use(express.static(path.join(__dirname, '../public')));
 app.use(express.static(path.join(__dirname,'../node_modules')));
 
 app.use('/', indexRouter);
-app.use('/books',booksRouter)
+app.use('/games', gamesRouter);
 app.use('/users', usersRouter);
 
 // catch 404 and forward to error handler
