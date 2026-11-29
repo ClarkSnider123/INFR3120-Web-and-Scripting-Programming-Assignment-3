@@ -1,1 +1,0 @@
-module.exports={"URI":"mongodb+srv://Clark:noGiHJirJADyqLwc@cluster0.rjzz9r7.mongodb.net/bookstore"}
