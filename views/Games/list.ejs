@@ -4,10 +4,8 @@
 <main class="container">
     <div class="row">
         <div class="offset-md-1 col-md-10">
-            <h1><%= title %></h1>
             <h1>Game Backlog tracker</h1>
             <br>
-            <a href="/games/add" class="btn btn-primary" role="button"><i class="fas fa-plus"></i> Add New Game</a>
             <table class="table table-bordered table-striped table-hover">
                 <!--Header Row-->
                 <tr>
@@ -17,6 +15,7 @@
                     <th class="col-4">Description</th>
                     <th class="text-center col-1">Time to Complete</th>
                     <th class="text-center col-1">Price</th>
+                    <th class="text-center col-1">Edit</th>
                 </tr>
                 <!--Columns-->
                 <% for(let count=0;count<GameList.length;count++) { %>
@@ -34,6 +33,7 @@
                     </tr>
                 <%} %>
             </table>
+             <a href="/games/add" class="btn btn-primary" role="button"><i class="fas fa-plus"></i> Add New Game</a>
         </div>
     </div>
 </main>

@@ -1,8 +1,22 @@
+/*styling for the body*/
 body {
-  padding: 50px;
+  padding: 1%;
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  height: 900px;
+  background: linear-gradient(-45deg, #FFF8B0 0%, #287A74 100%);
 }
 
+/*styling for a*/
 a {
   color: #00B7FF;
+}
+
+/*styling for the footer*/
+footer {
+  background-color: #AEEED3;  
+  color: white;
+  padding: 10px;
+  position:fixed;
+  bottom: 0;
+  width: 98%;
 }
