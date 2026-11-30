@@ -7,11 +7,18 @@ let logger = require('morgan');
 let indexRouter = require('../routes/index');
 let usersRouter = require('../routes/users');
 let gamesRouter = require('../routes/game');
+let fs = require('fs');
 
 let app = express();
 
 const mongoose = require('mongoose');
-let DB = require('./db');
+const renderSecretDb = '/etc/secrets/db.js';
+let DB;
+if (fs.existsSync(renderSecretDb)) {
+  DB = require(renderSecretDb);
+} else {
+  DB = require('./db');
+}
 mongoose.connect(DB.URI);
 let mongoDB = mongoose.connection;
 mongoDB.on('error',console.error.bind(console,'Connection Error'));
