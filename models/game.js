@@ -6,7 +6,7 @@ let gameModel = mongoose.Schema({
     published:String,
     description:String,
     timeToComplete:String,
-    price:Number
+    price:String
 },
 {
     collection:"games"
